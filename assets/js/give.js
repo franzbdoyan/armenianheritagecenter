@@ -24,7 +24,7 @@
     // Customer portal login link, where monthly donors change their card or cancel
     // (Settings > Billing > Customer portal > Login link). Every "Manage my gift"
     // link uses it; while it's empty, those lines and the FAQ answer are hidden.
-    portal: ""
+    portal: "https://billing.stripe.com/p/login/28E6oB9Ktc6f5Tk5Vj0RG00"
   };
 
   // ---------- PayPal ----------

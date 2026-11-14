@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/give.js" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <script src="assets/js/give.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -81,20 +81,18 @@
               <label><input type="radio" name="frequency" value="one-time"><span>One-time</span></label>
             </div>
 
-            <div class="amounts" role="radiogroup" aria-label="Amount" data-amounts>
+            <div class="amounts" role="group" aria-label="Amount" data-amounts>
               <label><input type="radio" name="amount" value="50"><span>$50</span></label>
               <label><input type="radio" name="amount" value="100" checked><span>$100</span></label>
+              <label><input type="radio" name="amount" value="150"><span>$150</span></label>
               <label><input type="radio" name="amount" value="200"><span>$200</span></label>
-              <label><input type="radio" name="amount" value="500"><span>$500</span></label>
+              <div class="money-input amount-other" hidden><input class="input" id="give-other" name="other" type="text" inputmode="decimal" placeholder="Other amount" aria-label="Other amount" autocomplete="off" data-other></div>
             </div>
-
-            <label class="field-label" for="give-other">Other amount</label>
-            <div class="money-input"><input class="input" id="give-other" name="other" type="text" inputmode="decimal" placeholder="Enter amount" autocomplete="off" data-other></div>
 
             <p class="give-note" id="give-note" aria-live="polite">Founding Family: $100 a month for 3 years, $3,600 in total.</p>
 
             <button type="submit" class="btn btn-primary btn-block" id="give-btn">Donate $100 a month</button>
-            <p class="give-fine">Tax-deductible to the extent allowed by law. EIN 91-1189180.</p>
+            <p class="give-fine">Tax-deductible to the extent allowed by law. EIN 33-4152659.</p>
           </form>
         </aside>
 
@@ -216,6 +214,11 @@
           <p class="lede">The preliminary plans put learning spaces downstairs and a banquet and concert hall upstairs, so language classes, clubs and family milestones each have room to grow.</p>
         </div>
 
+        <figure class="facade">
+          <img src="assets/img/facade.jpg" width="1260" height="584" loading="lazy" alt="Facade concept: a two-story stone building with twin pediments, tall arched windows and carved Armenian ornament">
+          <figcaption>A facade concept inspired by traditional Armenian stone architecture. The final design will be set during detailed planning.</figcaption>
+        </figure>
+
         <div class="floors">
           <article class="floor">
             <a class="floor-img" href="assets/img/floor-1.jpg" aria-label="Open the first floor plan full size">
@@ -258,7 +261,7 @@
           <div class="site-figs">
             <figure class="fig">
               <img src="assets/img/aerial.jpg" width="1448" height="1086" loading="lazy" alt="Aerial rendering of the church campus with the new Community Center to the west and expanded parking">
-              <figcaption>Rendering of the finished campus</figcaption>
+              <figcaption>Rendering of the campus with the new center</figcaption>
             </figure>
             <figure class="fig fig-plan">
               <a href="assets/img/site-plan.png" aria-label="Open the preliminary site plan full size">
@@ -354,7 +357,7 @@
         <div class="faq">
           <details>
             <summary>Is my gift tax-deductible?</summary>
-            <p>Yes, to the extent allowed by law. Gifts are made to the Armenian Apostolic Church of Seattle Community Fund, a 501(c)(3) nonprofit, EIN 91-1189180.</p>
+            <p>Yes, to the extent allowed by law. Gifts are made to the Armenian Community Fund of State of Washington, a 501(c)(3) nonprofit, EIN 33-4152659.</p>
           </details>
           <details>
             <summary>Why monthly, and why three years?</summary>
@@ -374,7 +377,7 @@
           </details>
           <details>
             <summary>Can I give by check or through my employer?</summary>
-            <p>Yes. The <a href="donate.html?method=check">donation page</a> has the mailing address for checks and how to find us on Benevity and other workplace giving portals.</p>
+            <p>Yes. The <a href="donate.html?method=check">donation page</a> has the mailing address for one-time gifts by check and how to find us on Benevity and other workplace giving portals.</p>
           </details>
           <details>
             <summary>Who do I ask if I have questions?</summary>
@@ -428,7 +431,7 @@
           </ul>
         </div>
       </div>
-      <p class="footer-legal">Gifts are made to the Armenian Apostolic Church of Seattle Community Fund, a 501(c)(3) nonprofit (EIN 91-1189180), and are tax-deductible to the extent allowed by law.</p>
+      <p class="footer-legal">Gifts are made to the Armenian Community Fund of State of Washington, a 501(c)(3) nonprofit (EIN 33-4152659), and are tax-deductible to the extent allowed by law.</p>
     </div>
   </footer>
 </body>

@@ -18,9 +18,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/give.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <script src="assets/js/give.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,116 +55,109 @@
           <fieldset>
             <legend>Frequency</legend>
             <div class="seg">
-              <label><input type="radio" name="frequency" value="monthly" checked><span>Monthly, 3 years</span></label>
+              <label><input type="radio" name="frequency" value="monthly" checked><span>Monthly</span></label>
               <label><input type="radio" name="frequency" value="one-time"><span>One-time</span></label>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend>Donation amount<span class="req">(required)</span></legend>
+            <legend>Donation amount</legend>
             <div class="amounts wide" data-amounts>
               <label><input type="radio" name="amount" value="50"><span>$50</span></label>
               <label><input type="radio" name="amount" value="100" checked><span>$100</span></label>
+              <label><input type="radio" name="amount" value="150"><span>$150</span></label>
               <label><input type="radio" name="amount" value="200"><span>$200</span></label>
-              <label><input type="radio" name="amount" value="500"><span>$500</span></label>
-            </div>
-            <div class="other-row">
-              <label for="pay-other">Other amount</label>
-              <div class="money-input"><input class="input" id="pay-other" name="other" type="text" inputmode="decimal" placeholder="Amount" autocomplete="off" data-other></div>
+              <div class="money-input amount-other" hidden><input class="input" id="pay-other" name="other" type="text" inputmode="decimal" placeholder="Other amount" aria-label="Other amount" autocomplete="off" data-other></div>
             </div>
           </fieldset>
 
           <div class="total" aria-live="polite">
             <span class="total-label">Total donation</span>
             <span class="total-amount" id="total-amount">$100 <small>/ month</small></span>
-            <span class="total-detail" id="total-detail">For 3 years: $3,600 in total.</span>
+            <span class="total-detail" id="total-detail">Every month until you stop it.</span>
           </div>
 
           <fieldset>
-            <legend>Payment method<span class="req">(required)</span></legend>
+            <legend>Payment method</legend>
             <div class="methods">
-              <label class="method"><input type="radio" name="method" value="paypal" checked> PayPal or credit/debit card</label>
-              <label class="method"><input type="radio" name="method" value="check"> Check by mail</label>
+              <label class="method" id="method-card"><input type="radio" name="method" value="card" checked> Card, Apple Pay, Google Pay or bank account</label>
+              <label class="method"><input type="radio" name="method" value="paypal"> PayPal</label>
+              <label class="method" data-show="one-time"><input type="radio" name="method" value="check"> Check by mail</label>
               <label class="method"><input type="radio" name="method" value="employer"> Employer matching (Benevity)</label>
               <label class="method"><input type="radio" name="method" value="zelle" disabled> Zelle <span class="soon">Coming soon</span></label>
             </div>
           </fieldset>
 
-          <div class="panel show" id="panel-paypal">
+          <div class="panel show" id="panel-card">
+            <a class="btn btn-primary" id="card-go" href="#">
+              <span id="card-go-text">Donate</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <p class="panel-fine" id="card-fine">Stripe's secure checkout opens next. Pay with a card, Apple Pay, Google Pay or your bank account.</p>
+            <div class="card-off" id="card-off" hidden>
+              <p id="card-off-text"></p>
+              <button type="button" class="btn btn-ghost" id="card-switch" hidden></button>
+            </div>
+            <p class="panel-fine" data-show="monthly">Your gift repeats every month until you stop it. <span id="portal-row">To change your card or stop your gift, <a id="portal-link" href="#">manage it on Stripe</a>, or</span><span id="portal-none">To stop it,</span> email <a href="mailto:armenianswa@gmail.com">armenianswa@gmail.com</a>.</p>
+          </div>
+
+          <div class="panel" id="panel-paypal">
             <ol>
-              <li>On PayPal, choose the <b>Community Center</b> fund.</li>
-              <li>Enter <b data-fill="amount">$100</b>.</li>
+              <li>On PayPal, enter <b data-fill="amount">$100</b>.</li>
               <li data-show="monthly">Tick <b>Make this a monthly donation</b>.</li>
             </ol>
-            <a class="btn btn-primary" href="https://www.paypal.com/donate/?hosted_button_id=6P25MGTZ4MEZ8" target="_blank" rel="noopener">
+            <a class="btn btn-primary" id="paypal-go" href="#" target="_blank" rel="noopener">
               Continue to PayPal
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
           </div>
 
           <div class="panel" id="panel-check">
-            <p>Make your check for <b data-fill="amount">$100</b> payable to <b>Armenian Apostolic Church of Seattle</b> and write <b>Community Center</b> in the memo line.</p>
+            <p class="check-lead">Fill out your check like this. Write what's highlighted.</p>
+            <figure class="paper-check" aria-label="Example check">
+              <div class="check-top" aria-hidden="true">
+                <div class="check-payer"><span>Your name</span><span>Your address</span></div>
+                <div class="check-meta">
+                  <span class="check-no">1001</span>
+                  <span class="check-date">Date <i></i></span>
+                </div>
+              </div>
+              <div class="check-row check-payto">
+                <span class="check-label">Pay to the<br>order of</span>
+                <span class="check-line check-fill">Armenian Community Fund of State of Washington</span>
+                <span class="check-dollar">$<span class="check-box check-fill" id="check-amount">500.00</span></span>
+              </div>
+              <div class="check-row check-nowrap">
+                <span class="check-line check-fill" id="check-words">Five hundred and 00/100</span>
+                <span class="check-label">Dollars</span>
+              </div>
+              <div class="check-bank" aria-hidden="true">Your bank</div>
+              <div class="check-row check-bottom">
+                <span class="check-label">Memo</span>
+                <span class="check-line check-fill check-memo">Armenian Heritage Center</span>
+                <span class="check-sign" aria-hidden="true">Your signature</span>
+              </div>
+              <div class="check-micr" aria-hidden="true">123456789&nbsp;&nbsp;0123456789&nbsp;&nbsp;1001</div>
+            </figure>
+            <p class="check-mail">Mail it to</p>
             <address class="address">
-              Attn: Community Center Fund<br>
+              Attn: Armenian Heritage Center<br>
               11505 Redmond-Woodinville Rd NE<br>
               Redmond, WA 98052
             </address>
-            <p data-show="monthly">For a monthly gift, mail a check each month or set up recurring bill pay from your bank to this address.</p>
           </div>
 
           <div class="panel" id="panel-employer">
             <ol>
-              <li>In Benevity or your company's giving portal, search for <b>Armenian Apostolic Church of Seattle Community Fund</b> (EIN 91-1189180).</li>
+              <li>In Benevity or your company's giving portal, search for <b>Armenian Community Fund of State of Washington</b> (EIN 33-4152659).</li>
               <li>Give <b data-fill="amount">$100</b><span data-show="monthly"> as a recurring monthly gift</span>.</li>
-              <li>Add <b>Community Center</b> in the comment so your gift and the match reach the project.</li>
+              <li>Add <b>Armenian Heritage Center</b> in the comment.</li>
             </ol>
-            <a class="btn btn-primary" href="https://causes.benevity.org/causes/840-911189180" target="_blank" rel="noopener">
+            <a class="btn btn-primary" href="https://causes.benevity.org/causes/840-334152659" target="_blank" rel="noopener">
               Find us on Benevity
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
           </div>
-
-          <p class="secure">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <span>Online payments are processed securely by PayPal. Gifts go to the Armenian Apostolic Church of Seattle Community Fund, a 501(c)(3) nonprofit, and are tax-deductible to the extent allowed by law. EIN 91-1189180.</span>
-          </p>
-
-          <details class="register">
-            <summary>Join the Founding Families list<span>Optional. Lets the committee thank you and, if you like, list your name.</span></summary>
-            <div class="register-body">
-              <div class="field-row">
-                <div class="field">
-                  <label for="r-name">Full name(s)</label>
-                  <input id="r-name" name="name" type="text" autocomplete="name">
-                </div>
-                <div class="field">
-                  <label for="r-email">Email</label>
-                  <input id="r-email" name="email" type="email" autocomplete="email">
-                </div>
-              </div>
-              <div class="field-row">
-                <div class="field" data-show="monthly">
-                  <label for="r-start">My monthly gift starts</label>
-                  <select id="r-start" name="start">
-                    <option>Now</option>
-                    <option>January 2027</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="r-listas">List us as</label>
-                  <input id="r-listas" name="listas" type="text" placeholder="Name as you would like it shown">
-                </div>
-              </div>
-              <label class="check"><input type="checkbox" name="anonymous"> Keep my gift anonymous</label>
-              <p class="form-error" id="r-error" role="alert"></p>
-              <button type="button" class="btn btn-ghost" id="r-send">Email my pledge</button>
-              <div class="sent" id="r-sent">
-                <p><b>Press send in your email app.</b> If nothing opened, copy this and send it to <a href="mailto:armenianswa@gmail.com">armenianswa@gmail.com</a>.</p>
-                <pre id="r-text"></pre>
-                <button type="button" class="btn btn-ghost" id="r-copy">Copy pledge</button>
-              </div>
-            </div>
-          </details>
         </form>
       </section>
 
@@ -221,7 +214,7 @@
           </ul>
         </div>
       </div>
-      <p class="footer-legal">Gifts are made to the Armenian Apostolic Church of Seattle Community Fund, a 501(c)(3) nonprofit (EIN 91-1189180), and are tax-deductible to the extent allowed by law.</p>
+      <p class="footer-legal">Gifts are made to the Armenian Community Fund of State of Washington, a 501(c)(3) nonprofit (EIN 33-4152659), and are tax-deductible to the extent allowed by law.</p>
     </div>
   </footer>
 </body>

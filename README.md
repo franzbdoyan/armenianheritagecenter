@@ -23,8 +23,11 @@ The home page box sends people to the donate page with their choices filled in:
 ```
 donate.html?frequency=monthly&amount=100
 donate.html?frequency=one-time&amount=500
-donate.html?method=check        (or paypal, employer)
+donate.html?method=check        (or card, paypal, employer)
 ```
+
+Checks are for one-time gifts only: "Check by mail" is hidden while Monthly is
+chosen, and `?method=check` opens the one-time form.
 
 Use the same links in emails, social posts or QR codes.
 
@@ -32,13 +35,38 @@ Use the same links in emails, social posts or QR codes.
 
 - **Raised / spent figures:** the Transparency section of `index.html`
   (search for `money-num` and `ledger-row`). Update the "Last updated" line too.
-- **Preset amounts:** `AMOUNTS` at the top of `assets/js/give.js`.
-- **Payment details:** the `panel-paypal`, `panel-check` and `panel-employer`
-  blocks in `donate.html`. When Zelle is ready, remove `disabled` from the Zelle
+- **Preset amounts:** `AMOUNTS` in `assets/js/give.js`. Monthly: $50, $100,
+  $150, $200, each with its own Stripe link in `STRIPE.monthly` (Stripe can't
+  take a typed-in monthly amount). One-time: $50, $100, $150 plus the "Other
+  amount" box in the fourth slot. The default is $100. Switching frequency keeps
+  the amount: a $200 monthly gift becomes $200 in "Other amount", and back.
+- **Stripe (card, Apple Pay, Google Pay, bank account):** paste Stripe Payment Links into
+  `STRIPE` at the top of `assets/js/give.js`: one "customers choose what to
+  pay" link for one-time gifts (the page passes the amount to it), one
+  fixed-price monthly link per monthly amount, and the customer portal login
+  link. Payment Links are public by design, so they are safe in this repo.
+  Never put a Stripe secret key (`sk_live_…`, `rk_live_…`) anywhere here.
+  If every link is empty, the card option shows as "Coming soon".
+  Monthly Stripe gifts repeat until the donor stops them in the portal or asks
+  the committee to cancel them in the Stripe Dashboard.
+- **Donor names and recognition:** each Stripe link asks "Can we show your name
+  as a donor?" and "Name to show". The answers are on each payment and under
+  Customers in the Stripe Dashboard. The site has no form of its own for this.
+- **PayPal:** paste the Fund's PayPal donate link into `PAYPAL` in
+  `assets/js/give.js`. While it's empty, PayPal shows as "Coming soon".
+- **Legal entity:** every gift goes to the Armenian Community Fund of State of
+  Washington, a 501(c)(3), EIN 33-4152659. Stripe, PayPal, checks and Benevity
+  must all pay that entity, and the site should name no other.
+- **Payment details:** the `panel-card`, `panel-paypal`, `panel-check` and
+  `panel-employer` blocks in `donate.html`. When Zelle is ready, remove `disabled` from the Zelle
   option and add a `panel-zelle` block with the recipient.
-- **Pledge email address:** `COMMITTEE_EMAIL` in `assets/js/give.js`.
 
 Upload changed files to `main` and GitHub Pages republishes in about a minute.
+
+When you change `styles.css` or `give.js`, raise the `?v=` number where the
+pages load them (`index.html`, `donate.html`, and `404.html` for the stylesheet).
+Browsers keep these files for about 10 minutes, and the new number makes them
+fetch the new copy along with the new page.
 
 ## Preview locally
 

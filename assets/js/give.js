@@ -109,16 +109,12 @@
       return freq() === "one-time" ? parseAmount(other.value) : 0;
     }
 
-    // The amount chosen before a frequency switch: a button, or a typed amount.
-    function chosen() {
-      var el = group.querySelector('input[name="amount"]:checked');
-      return el ? parseAmount(el.value) : parseAmount(other.value);
-    }
-
     // Shows this frequency's buttons and selects amount a: its button if there is
-    // one, otherwise (one-time) the "Other amount" box. A typed amount with no
-    // monthly button waits in the hidden box until the donor switches back.
-    function show(a) {
+    // one, otherwise (one-time) the "Other amount" box. Only an amount the donor
+    // typed goes in the box: a monthly button with no one-time match (say $200)
+    // leaves the box empty for them to fill. A typed amount with no monthly
+    // button waits in the hidden box until the donor switches back.
+    function show(a, typed) {
       var list = AMOUNTS[freq()];
       radios.forEach(function (r, i) {
         var v = list[i];
@@ -130,19 +126,22 @@
         }
       });
       otherBox.hidden = freq() === "monthly";
-      other.value = a && list.indexOf(a) === -1 ? String(a) : "";
+      other.value = typed && a && list.indexOf(a) === -1 ? String(a) : "";
     }
 
     function set(f, a) {
       var fr = form.querySelector('input[name="frequency"][value="' + f + '"]');
       if (fr) fr.checked = true;
-      show(a || DEFAULT_AMOUNT);
+      show(a || DEFAULT_AMOUNT, !!a);
       onChange();
     }
 
-    // Switching frequency keeps the amount wherever it can.
+    // Switching frequency keeps the chosen button, or the typed amount, where it can.
     form.addEventListener("change", function (e) {
-      if (e.target.name === "frequency") show(chosen());
+      if (e.target.name === "frequency") {
+        var el = group.querySelector('input[name="amount"]:checked');
+        show(el ? parseAmount(el.value) : parseAmount(other.value), !el);
+      }
       if (e.target.name === "amount") other.value = "";
       onChange();
     });

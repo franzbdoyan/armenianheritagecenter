@@ -14,7 +14,7 @@ computers.
 ## Pages
 
 - `index.html`: the project story with a "Make a gift today" box, the plan,
-  the building, financials and FAQ
+  the building, videos with the architect, the team, financials and FAQ
 - `donate.html`: the payment page (amount, frequency, payment method)
 - `404.html`: not-found page
 
@@ -39,7 +39,9 @@ Use the same links in emails, social posts or QR codes.
   $150, $200, each with its own Stripe link in `STRIPE.monthly` (Stripe can't
   take a typed-in monthly amount). One-time: $50, $100, $150 plus the "Other
   amount" box in the fourth slot. The default is $100. Switching frequency keeps
-  the amount: a $200 monthly gift becomes $200 in "Other amount", and back.
+  a button both lists share ($50, $100, $150). A monthly $200 doesn't carry
+  over: the one-time "Other amount" box stays empty for the donor to fill. A
+  typed one-time amount waits while Monthly is shown and comes back on return.
 - **Stripe (card, Apple Pay, Google Pay, bank account):** paste Stripe Payment Links into
   `STRIPE` at the top of `assets/js/give.js`: one "customers choose what to
   pay" link for one-time gifts (the page passes the amount to it), one
@@ -57,6 +59,17 @@ Use the same links in emails, social posts or QR codes.
 - **Legal entity:** every gift goes to the Armenian Community Fund of State of
   Washington, a 501(c)(3), EIN 33-4152659. Stripe, PayPal, checks and Benevity
   must all pay that entity, and the site should name no other.
+- **Videos:** the `videos` section of `index.html`. Each video is a link with
+  `data-yt="<YouTube ID>"` around a thumbnail saved in `assets/img/videos/`
+  (`<ID>.jpg`). Get a thumbnail from `https://i.ytimg.com/vi/<ID>/maxresdefault.jpg`
+  for a regular video or `https://i.ytimg.com/vi/<ID>/oardefault.jpg` for a
+  Short. Copy an existing entry, change the ID, image and title, and put the
+  newest first. Clicking plays the video in place (`assets/js/videos.js`);
+  nothing loads from YouTube until then. Past about 8 videos, move the full
+  list to its own page and keep the newest few here.
+- **Team:** the `team` section of `index.html`. Each person is an `<li class="person">`
+  with their initials, name, an optional role line and one profile link. Copy an
+  entry to add someone.
 - **Payment details:** the `panel-card`, `panel-paypal`, `panel-check` and
   `panel-employer` blocks in `donate.html`. When Zelle is ready, remove `disabled` from the Zelle
   option and add a `panel-zelle` block with the recipient.

@@ -70,9 +70,24 @@ Use the same links in emails, social posts or QR codes.
 - **Team:** the `team` section of `index.html`. Each person is an `<li class="person">`
   with their initials, name, an optional role line and one profile link. Copy an
   entry to add someone.
+- **Donate QR:** the home page gift box and the donate page sidebar show
+  `assets/img/donate-qr.svg`, which opens `donate.html`. Large screens say "Give
+  from your phone"; phones and tablets say "Scan to donate", for showing the code
+  to a friend. Print versions are in `brand/qr/`. Keep `donate.html` at that
+  name so printed codes keep working.
+- **Menu:** below 1000px wide the section links move behind the menu button
+  (`assets/js/site.js`). Add a section link inside `<div class="nav-links">` on
+  both `index.html` and `donate.html`.
 - **Payment details:** the `panel-card`, `panel-paypal`, `panel-check` and
-  `panel-employer` blocks in `donate.html`. When Zelle is ready, remove `disabled` from the Zelle
-  option and add a `panel-zelle` block with the recipient.
+  `panel-employer` blocks in `donate.html`. Zelle is one-time only (like checks, it's
+  hidden while Monthly is chosen, since Zelle can't pull a monthly gift). When
+  it's ready, remove `disabled` from the Zelle option and add a `panel-zelle`
+  block with the recipient.
+- **Search and sharing:** each page's `<title>` and `<meta name="description">`
+  set what Google shows (keep titles under ~60 characters, descriptions under
+  ~155). The `og:` lines set link previews in WhatsApp, Facebook and iMessage.
+  The home page's JSON-LD block tells Google the site name and the nonprofit.
+  `sitemap.xml` lists the pages; update its `lastmod` dates after big changes.
 
 Upload changed files to `main` and GitHub Pages republishes in about a minute.
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Donate · Armenian Community Center in Redmond</title>
-  <meta name="description" content="Give to the new Armenian Community Center in Redmond, WA. Become a Founding Family with $100 a month for three years.">
+  <title>Donate to the Armenian Community Center · Redmond, WA</title>
+  <meta name="description" content="Give monthly or once to the new Armenian Community Center in Redmond, WA, by card, check or employer match. Tax-deductible, EIN 33-4152659.">
   <link rel="canonical" href="https://armenianheritagecenter.org/donate.html">
   <meta name="theme-color" content="#1b2a41">
 
@@ -13,14 +13,22 @@
   <meta property="og:description" content="$100 a month for three years, about $3.30 a day, builds a home for the next generation of our community.">
   <meta property="og:url" content="https://armenianheritagecenter.org/donate.html">
   <meta property="og:image" content="https://armenianheritagecenter.org/assets/img/og-image.jpg">
+  <meta property="og:site_name" content="Armenian Community Center">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rendering of the new two-story Armenian Community Center beside the church in Redmond">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
   <script src="assets/js/give.js?v=6" defer></script>
+  <script src="assets/js/site.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,12 +43,17 @@
         </span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a class="nav-link" href="./#plan">The plan</a>
-        <a class="nav-link" href="./#project">The building</a>
-        <a class="nav-link" href="./#videos">Videos</a>
-        <a class="nav-link" href="./#team">Team</a>
-        <a class="nav-link" href="./#transparency">Transparency</a>
-        <a class="nav-link" href="./#faq">FAQ</a>
+        <div class="nav-links" id="nav-links">
+          <a class="nav-link" href="./#plan">The plan</a>
+          <a class="nav-link" href="./#project">The building</a>
+          <a class="nav-link" href="./#videos">Videos</a>
+          <a class="nav-link" href="./#team">Team</a>
+          <a class="nav-link" href="./#transparency">Transparency</a>
+          <a class="nav-link" href="./#faq">FAQ</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="nav-open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-close" d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -86,7 +99,7 @@
               <label class="method"><input type="radio" name="method" value="paypal"> PayPal</label>
               <label class="method" data-show="one-time"><input type="radio" name="method" value="check"> Check by mail</label>
               <label class="method"><input type="radio" name="method" value="employer"> Employer matching (Benevity)</label>
-              <label class="method"><input type="radio" name="method" value="zelle" disabled> Zelle <span class="soon">Coming soon</span></label>
+              <label class="method" data-show="one-time"><input type="radio" name="method" value="zelle" disabled> Zelle <span class="soon">Coming soon</span></label>
             </div>
           </fieldset>
 
@@ -151,7 +164,7 @@
 
           <div class="panel" id="panel-employer">
             <ol>
-              <li>In Benevity or your company's giving portal, search for <b>Armenian Community Fund of State of Washington</b> (EIN 33-4152659).</li>
+              <li>In Benevity or your company's giving portal, search for <b>Armenian Community Fund of State of Washington</b> (<span class="nowrap">EIN 33-4152659</span>).</li>
               <li>Give <b data-fill="amount">$100</b><span data-show="monthly"> as a recurring monthly gift</span>.</li>
               <li>Add <b>Armenian Heritage Center</b> in the comment.</li>
             </ol>
@@ -167,8 +180,19 @@
       <aside class="pay-side">
         <img src="assets/img/street.jpg" width="1195" height="896" alt="Street view rendering of the church with the new Community Center beside it">
         <h2 class="side-title">Armenian Community Center</h2>
+        <div class="phone-qr">
+          <img src="assets/img/donate-qr.svg" width="112" height="112" alt="QR code that opens the donate page">
+          <div class="qr-big">
+            <p class="phone-qr-title">Give from your phone</p>
+            <p>Point your phone's camera at the code to open the donate page.</p>
+          </div>
+          <div class="qr-small">
+            <p class="phone-qr-title">Scan to donate</p>
+            <p>armenianheritagecenter.org<wbr>/donate</p>
+          </div>
+        </div>
         <div class="side-box">
-          <p>Your gift builds a permanent home for our community, right beside our church in Redmond:</p>
+          <p>Your gift builds a permanent home for our community:</p>
           <ul class="ticks">
             <li><b>Learning spaces</b> for 130 people, with language classes for children</li>
             <li><b>A 250-guest hall</b> with a stage and dance floor</li>
@@ -218,7 +242,7 @@
           </ul>
         </div>
       </div>
-      <p class="footer-legal">Gifts are made to the Armenian Community Fund of State of Washington, a 501(c)(3) nonprofit (EIN 33-4152659), and are tax-deductible to the extent allowed by law.</p>
+      <p class="footer-legal">Gifts are made to the Armenian Community Fund of State of Washington, a 501(c)(3) nonprofit (<span class="nowrap">EIN 33-4152659</span>), and are tax-deductible to the extent allowed by law.</p>
     </div>
   </footer>
 </body>

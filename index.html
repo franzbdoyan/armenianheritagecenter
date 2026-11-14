@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Armenian Community Center in Redmond</title>
-  <meta name="description" content="Help build a new Armenian Community Center beside our church in Redmond, WA: learning spaces for 130 people, language classes for children, a 250-guest hall and a commercial kitchen.">
+  <title>Armenian Community Center in Redmond, WA · Help build it</title>
+  <meta name="description" content="Help build a new Armenian Community Center beside our church in Redmond, WA: learning spaces, language classes for children and a 250-guest hall.">
   <link rel="canonical" href="https://armenianheritagecenter.org/">
   <meta name="theme-color" content="#1b2a41">
 
@@ -13,15 +13,45 @@
   <meta property="og:description" content="A home that belongs to all of us. Be one of 200 Founding Families building our new Community Center.">
   <meta property="og:url" content="https://armenianheritagecenter.org/">
   <meta property="og:image" content="https://armenianheritagecenter.org/assets/img/og-image.jpg">
+  <meta property="og:site_name" content="Armenian Community Center">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rendering of the new two-story Armenian Community Center beside the church in Redmond">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
   <script src="assets/js/give.js?v=6" defer></script>
+  <script src="assets/js/site.js?v=1" defer></script>
   <script src="assets/js/videos.js?v=1" defer></script>
+  <script type="application/ld+json">
+[
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Armenian Community Center",
+      "alternateName": "Armenian Community Center in Redmond",
+      "url": "https://armenianheritagecenter.org/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "name": "Armenian Community Fund of State of Washington",
+      "nonprofitStatus": "Nonprofit501c3",
+      "taxID": "33-4152659",
+      "url": "https://armenianheritagecenter.org/",
+      "logo": "https://armenianheritagecenter.org/assets/img/logo-512.png",
+      "email": "armenianswa@gmail.com",
+      "description": "The 501(c)(3) nonprofit raising funds to build the Armenian Community Center in Redmond, Washington."
+    }
+  ]
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,13 +66,18 @@
         </span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a class="nav-link" href="#plan">The plan</a>
-        <a class="nav-link" href="#project">The building</a>
-        <a class="nav-link" href="#videos">Videos</a>
-        <a class="nav-link" href="#team">Team</a>
-        <a class="nav-link" href="#transparency">Transparency</a>
-        <a class="nav-link" href="#faq">FAQ</a>
+        <div class="nav-links" id="nav-links">
+          <a class="nav-link" href="#plan">The plan</a>
+          <a class="nav-link" href="#project">The building</a>
+          <a class="nav-link" href="#videos">Videos</a>
+          <a class="nav-link" href="#team">Team</a>
+          <a class="nav-link" href="#transparency">Transparency</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </div>
         <a class="btn btn-primary" href="donate.html?frequency=monthly&amp;amount=100">Donate</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="nav-open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-close" d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -95,8 +130,19 @@
             <p class="give-note" id="give-note" aria-live="polite">Founding Family: $100 a month for 3 years, $3,600 in total.</p>
 
             <button type="submit" class="btn btn-primary btn-block" id="give-btn">Donate $100 a month</button>
-            <p class="give-fine">Tax-deductible to the extent allowed by law. EIN 33-4152659.</p>
+            <p class="give-fine">Tax-deductible to the extent allowed by law. <span class="nowrap">EIN 33-4152659</span>.</p>
           </form>
+          <div class="phone-qr">
+            <img src="assets/img/donate-qr.svg" width="112" height="112" alt="QR code that opens the donate page">
+            <div class="qr-big">
+              <p class="phone-qr-title">Give from your phone</p>
+              <p>Point your phone's camera at the code to open the donate page.</p>
+            </div>
+            <div class="qr-small">
+              <p class="phone-qr-title">Scan to donate</p>
+              <p>armenianheritagecenter.org<wbr>/donate</p>
+            </div>
+          </div>
         </aside>
 
         <div class="intro-more">
@@ -512,7 +558,7 @@
         <div class="faq">
           <details>
             <summary>Is my gift tax-deductible?</summary>
-            <p>Yes, to the extent allowed by law. Gifts are made to the Armenian Community Fund of State of Washington, a 501(c)(3) nonprofit, EIN 33-4152659.</p>
+            <p>Yes, to the extent allowed by law. Gifts are made to the Armenian Community Fund of State of Washington, a 501(c)(3) nonprofit, <span class="nowrap">EIN 33-4152659</span>.</p>
           </details>
           <details>
             <summary>Why monthly, and why three years?</summary>
@@ -588,7 +634,7 @@
           </ul>
         </div>
       </div>
-      <p class="footer-legal">Gifts are made to the Armenian Community Fund of State of Washington, a 501(c)(3) nonprofit (EIN 33-4152659), and are tax-deductible to the extent allowed by law.</p>
+      <p class="footer-legal">Gifts are made to the Armenian Community Fund of State of Washington, a 501(c)(3) nonprofit (<span class="nowrap">EIN 33-4152659</span>), and are tax-deductible to the extent allowed by law.</p>
     </div>
   </footer>
 </body>

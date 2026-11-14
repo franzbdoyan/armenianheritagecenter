@@ -21,8 +21,9 @@
       150: "https://buy.stripe.com/4gMdR34q9gmv95w6Zn0RG03",
       200: "https://buy.stripe.com/fZu7sFcWFfirftU6Zn0RG04"
     },
-    // Customer portal login link, where monthly donors change their card or stop
-    // their gift (Settings > Billing > Customer portal).
+    // Customer portal login link, where monthly donors change their card or cancel
+    // (Settings > Billing > Customer portal > Login link). Every "Manage my gift"
+    // link uses it; while it's empty, those lines and the FAQ answer are hidden.
     portal: ""
   };
 
@@ -43,6 +44,14 @@
   var DEFAULT_AMOUNT = 100;
   var MONTHS = 36;
   var FOUNDING_FAMILY = 100;
+
+  // "Manage my gift" links on both pages
+  document.querySelectorAll("[data-portal]").forEach(function (a) {
+    if (STRIPE.portal) { a.href = STRIPE.portal; a.target = "_blank"; a.rel = "noopener"; }
+  });
+  if (!STRIPE.portal) {
+    document.querySelectorAll("[data-needs-portal]").forEach(function (el) { el.remove(); });
+  }
 
   function money(n) {
     return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -230,14 +239,7 @@
   if (PAYPAL) document.getElementById("paypal-go").href = PAYPAL;
   else comingSoon("paypal");
 
-  if (!stripeOn) {
-    comingSoon("card");
-  } else if (STRIPE.portal) {
-    document.getElementById("portal-link").href = STRIPE.portal;
-    document.getElementById("portal-none").remove();
-  } else {
-    document.getElementById("portal-row").remove();
-  }
+  if (!stripeOn) comingSoon("card");
 
 
   function listMoney(list) {
@@ -300,7 +302,7 @@
       var per = document.createElement("small");
       per.textContent = " / month";
       totalAmount.appendChild(per);
-      totalDetail.textContent = "Every month until you stop it." +
+      totalDetail.textContent = "Monthly, cancel anytime." +
         (a >= FOUNDING_FAMILY ? " Welcome, Founding Family." : "");
     } else {
       totalDetail.textContent = a ? "One-time gift" : askAmount(f);

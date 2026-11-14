@@ -49,8 +49,11 @@ Use the same links in emails, social posts or QR codes.
   link. Payment Links are public by design, so they are safe in this repo.
   Never put a Stripe secret key (`sk_live_…`, `rk_live_…`) anywhere here.
   If every link is empty, the card option shows as "Coming soon".
-  Monthly Stripe gifts repeat until the donor stops them in the portal or asks
-  the committee to cancel them in the Stripe Dashboard.
+  Monthly Stripe gifts repeat until the donor cancels. Donors cancel or update
+  their card themselves through the customer portal login link (`STRIPE.portal`):
+  the donate page and an FAQ answer link to it as "Manage my gift". Until that
+  link is pasted in, both stay hidden. The committee can also cancel a gift in
+  the Stripe Dashboard.
 - **Donor names and recognition:** each Stripe link asks "Can we show your name
   as a donor?" and "Name to show". The answers are on each payment and under
   Customers in the Stripe Dashboard. The site has no form of its own for this.

@@ -640,7 +640,6 @@ p { margin: 0; text-wrap: pretty; }
 }
 @media (max-width: 900px) {
   .pay-side .phone-qr { order: 1; }
-  .pay-side > .fine { order: 2; }
 }
 @media (max-width: 520px) {
   /* Team: one compact list instead of ten tall cards; the whole row opens the profile */

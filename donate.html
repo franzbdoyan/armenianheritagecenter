@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=12">
-  <script src="assets/js/give.js?v=6" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=13">
+  <script src="assets/js/give.js?v=7" defer></script>
   <script src="assets/js/site.js?v=1" defer></script>
 </head>
 <body>
@@ -89,7 +89,7 @@
           <div class="total" aria-live="polite">
             <span class="total-label">Total donation</span>
             <span class="total-amount" id="total-amount">$100 <small>/ month</small></span>
-            <span class="total-detail" id="total-detail">Every month until you stop it.</span>
+            <span class="total-detail" id="total-detail">Monthly, cancel anytime.</span>
           </div>
 
           <fieldset>
@@ -108,12 +108,12 @@
               <span id="card-go-text">Donate</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <p class="panel-fine" id="card-fine">Stripe's secure checkout opens next. Pay with a card, Apple Pay, Google Pay or your bank account.</p>
+            <p class="panel-fine" id="card-fine">Secure checkout by Stripe: card, Apple Pay, Google Pay or bank account.</p>
             <div class="card-off" id="card-off" hidden>
               <p id="card-off-text"></p>
               <button type="button" class="btn btn-ghost" id="card-switch" hidden></button>
             </div>
-            <p class="panel-fine" data-show="monthly">Your gift repeats every month until you stop it. <span id="portal-row">To change your card or stop your gift, <a id="portal-link" href="#">manage it on Stripe</a>, or</span><span id="portal-none">To stop it,</span> email <a href="mailto:armenianswa@gmail.com">armenianswa@gmail.com</a>.</p>
+            <p class="panel-fine" data-show="monthly" data-needs-portal>Cancel or change it anytime at <a data-portal href="#">Manage my gift</a>.</p>
           </div>
 
           <div class="panel" id="panel-paypal">
@@ -205,7 +205,6 @@
           <strong>200 Founding Families</strong>
           <span>$100 a month for 3 years</span>
         </div>
-        <p class="fine">Questions? <a href="mailto:armenianswa@gmail.com">armenianswa@gmail.com</a> · <a href="./">About the project</a></p>
       </aside>
 
     </div>

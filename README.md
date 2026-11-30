@@ -17,6 +17,8 @@ computers.
   the building, videos with the architect, the team, financials and FAQ
 - `donate.html`: the payment page (amount, frequency, payment method)
 - `404.html`: not-found page
+- `thank-you.html`: where Stripe and PayPal send donors after giving
+  (https://armenianheritagecenter.org/thank-you.html). Not listed in Google.
 
 The home page box sends people to the donate page with their choices filled in:
 

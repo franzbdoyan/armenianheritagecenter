@@ -54,9 +54,11 @@ Use the same links in emails, social posts or QR codes.
   the donate page and an FAQ answer link to it as "Manage my gift". Until that
   link is pasted in, both stay hidden. The committee can also cancel a gift in
   the Stripe Dashboard.
-- **Donor names and recognition:** each Stripe link asks "Can we show your name
-  as a donor?" and "Name to show". The answers are on each payment and under
-  Customers in the Stripe Dashboard. The site has no form of its own for this.
+- **Donor names and recognition:** each Stripe link has one required field,
+  "Public name (e.g. Petrosyan Family or Anonymous)". The answer is on each
+  payment in the Stripe Dashboard; treat "Anon", "N/A" and the like as
+  anonymous. The paper pledge form asks the same question. The site has no form
+  of its own for this.
 - **PayPal:** paste the Fund's PayPal donate link into `PAYPAL` in
   `assets/js/give.js`. While it's empty, PayPal shows as "Coming soon".
 - **Legal entity:** every gift goes to the Armenian Community Fund of State of

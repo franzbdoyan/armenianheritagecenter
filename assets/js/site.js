@@ -24,3 +24,30 @@
     if (!header.contains(e.target)) setOpen(false);
   });
 })();
+
+// "Share with a friend" on the thank-you page: the phone's share sheet, or copy the link.
+(function () {
+  var btn = document.querySelector("[data-share]");
+  if (!btn) return;
+  var status = document.querySelector("[data-share-status]");
+  var data = {
+    title: "Armenian Community Center",
+    text: "Help build the Armenian Community Center in Redmond.",
+    url: "https://armenianheritagecenter.org/"
+  };
+  btn.addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+      return;
+    }
+    function done(msg) { if (status) status.textContent = msg; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(data.url).then(
+        function () { done("Link copied. Paste it into a message to a friend."); },
+        function () { done("Share this link: " + data.url); }
+      );
+    } else {
+      done("Share this link: " + data.url);
+    }
+  });
+})();

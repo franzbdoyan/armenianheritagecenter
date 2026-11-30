@@ -31,7 +31,7 @@
   // The PayPal donate link of the Armenian Community Fund of State of Washington,
   // like https://www.paypal.com/donate/?hosted_button_id=XXXXXXXXXXXXX
   // While it's empty, PayPal shows as "Coming soon".
-  var PAYPAL = "";
+  var PAYPAL = "https://www.paypal.com/donate/?hosted_button_id=6UD5GKG6HDLS2";
 
   // Amount buttons for each frequency. Monthly gifts are fixed amounts, each with
   // its own Stripe link (STRIPE.monthly above). One-time gifts show these buttons

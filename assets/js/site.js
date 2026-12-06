@@ -51,3 +51,25 @@
     }
   });
 })();
+
+// "Copy number" buttons (Zelle on the donate page).
+(function () {
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      function show(msg) {
+        btn.textContent = msg;
+        setTimeout(function () { btn.textContent = label; }, 2000);
+      }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(
+          function () { show(btn.getAttribute("data-copied") || "Copied"); },
+          function () { show(text); }
+        );
+      } else {
+        show(text);
+      }
+    });
+  });
+})();

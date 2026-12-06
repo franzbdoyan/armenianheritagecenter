@@ -1,6 +1,6 @@
 // Donation box on the home page and the payment form on donate.html.
 // Choices travel between them in the URL:
-//   donate.html?frequency=monthly|one-time&amount=100[&method=card|paypal|check|employer]
+//   donate.html?frequency=monthly|one-time&amount=100[&method=card|paypal|check|employer|zelle]
 (function () {
   // ---------- Stripe Payment Links ----------
   // Paste the links from dashboard.stripe.com/payment-links between the quotes.
@@ -42,7 +42,6 @@
     "one-time": [50, 100, 150]
   };
   var DEFAULT_AMOUNT = 100;
-  var MONTHS = 36;
   var FOUNDING_FAMILY = 100;
 
   // "Manage my gift" links on both pages
@@ -179,8 +178,7 @@
         note.textContent = askAmount(f);
       } else if (f === "monthly") {
         giveBtn.textContent = "Donate " + money(a) + " a month";
-        note.textContent = (a >= FOUNDING_FAMILY ? "Founding Family: " : "") +
-          money(a) + " a month for 3 years, " + money(a * MONTHS) + " in total.";
+        note.textContent = "";
       } else {
         giveBtn.textContent = "Donate " + money(a);
         note.textContent = "A one-time gift of " + money(a) + " toward the new center.";
@@ -224,7 +222,7 @@
     .sort(function (x, y) { return x - y; });
   var stripeOn = !!STRIPE.oneTime || monthlyOnStripe.length > 0;
 
-  // An option without its link yet shows as "Coming soon", like Zelle.
+  // An option without its link yet shows as "Coming soon".
   function comingSoon(m) {
     var input = payForm.querySelector('input[name="method"][value="' + m + '"]');
     input.checked = false;
@@ -391,9 +389,9 @@
   var params = new URLSearchParams(window.location.search);
   // Checks are one-time only, so a link to the check option opens the one-time form.
   var oneTimeFirst = params.get("frequency") === "one-time" ||
-    (!params.get("frequency") && params.get("method") === "check");
+    (!params.get("frequency") && /^(check|zelle)$/.test(params.get("method") || ""));
   var startFreq = oneTimeFirst ? "one-time" : "monthly";
   pay.set(startFreq, parseAmount(params.get("amount")));
-  if (/^(card|paypal|check|employer)$/.test(params.get("method") || "")) chooseMethod(params.get("method"));
+  if (/^(card|paypal|check|employer|zelle)$/.test(params.get("method") || "")) chooseMethod(params.get("method"));
   showMethod();
 })();

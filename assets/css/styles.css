@@ -544,6 +544,10 @@ p { margin: 0; text-wrap: pretty; }
 .zelle-number { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--paper); border-radius: 10px; padding: 12px 16px; }
 .zelle-digits { font-family: var(--serif); font-size: clamp(0.98rem, 3.6vw, 1.2rem); font-weight: 700; color: var(--navy); min-width: 0; }
 .zelle-number .btn { min-height: 44px; padding: 0 18px; }
+.panel-qr { display: flex; align-items: center; gap: 16px; background: var(--paper); border-radius: 10px; padding: 12px 16px; }
+.panel-qr img { flex: none; width: 112px; height: 112px; image-rendering: pixelated; }
+.panel-qr p { font-size: 0.92rem; color: var(--muted); line-height: 1.45; }
+.panel-qr p b { color: var(--navy); }
 .address { font-style: normal; background: var(--paper); border-radius: 10px; padding: 14px 16px; color: var(--navy); font-weight: 700; line-height: 1.5; }
 
 @media (max-width: 560px) {

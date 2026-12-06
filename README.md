@@ -77,11 +77,15 @@ Use the same links in emails, social posts or QR codes.
 - **Team:** the `team` section of `index.html`. Each person is an `<li class="person">`
   with their initials, name, an optional role line and one profile link. Copy an
   entry to add someone.
-- **Donate QR:** the home page gift box and the donate page sidebar show
+- **Donate QR:** the home page gift box shows
   `assets/img/donate-qr.svg`, which opens `donate.html`. Large screens say "Give
   from your phone"; phones and tablets say "Scan to donate", for showing the code
   to a friend. Print versions are in `brand/qr/`. Keep `donate.html` at that
   name so printed codes keep working.
+- **Payment QR codes on the donate page:** the PayPal panel shows
+  `assets/img/paypal-qr.svg` (our PayPal donation link) and the Zelle panel shows
+  `assets/img/zelle-qr.svg` (Zelle pays give@armenianheritagecenter.org). Print
+  copies are in `brand/qr/`.
 - **Menu:** below 1000px wide the section links move behind the menu button
   (`assets/js/site.js`). Add a section link inside `<div class="nav-links">` on
   both `index.html` and `donate.html`.

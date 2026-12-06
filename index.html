@@ -26,10 +26,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=17">
+  <link rel="stylesheet" href="assets/css/styles.css?v=19">
   <script src="assets/js/give.js?v=11" defer></script>
   <script src="assets/js/site.js?v=3" defer></script>
   <script src="assets/js/videos.js?v=1" defer></script>
+  <script src="assets/js/donors.js?v=1" defer></script>
   <script type="application/ld+json">
 [
     {
@@ -535,6 +536,30 @@
       </div>
     </section>
 
+    <!-- Donors: filled from the published Google Sheet by assets/js/donors.js; stays hidden until it has data -->
+    <section class="section section-dark donors" id="donors" data-donors hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Our donors</p>
+          <h2>Building it together</h2>
+          <p class="lede" data-donor-summary></p>
+        </div>
+
+        <ul class="donor-wall" data-donor-list aria-label="Donors"></ul>
+        <p class="donor-anon" data-donor-anon hidden></p>
+
+        <div class="donor-empty" data-donor-empty hidden>
+          <p class="lede">Be one of the first families to give.</p>
+          <a class="btn btn-gold" href="donate.html?frequency=monthly&amp;amount=100">Become a Founding Family</a>
+        </div>
+
+        <div class="donor-foot">
+          <button type="button" class="btn btn-light" data-donor-more hidden>Show all names</button>
+          <p class="donor-legend" data-donor-legend><span class="donor-legend-mark" aria-hidden="true"></span> Gives monthly &nbsp;·&nbsp; <a href="donate.html?frequency=monthly&amp;amount=100">Add your name</a></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Ways to help -->
     <section class="section" id="help">
       <div class="wrap">
@@ -604,7 +629,7 @@
           </details>
           <details>
             <summary>Can I give by Zelle, check or through my employer?</summary>
-            <p>Yes. For one-time gifts, send by Zelle to <b class="nowrap">(425) 922-7806</b> or mail a check. The <a href="donate.html?method=zelle">donation page</a> has the steps, the mailing address, and how to find us on Benevity and other workplace giving portals.</p>
+            <p>Yes. For one-time gifts, send by Zelle to <b>give@<wbr>armenianheritagecenter.org</b> or mail a check. The <a href="donate.html?method=zelle">donation page</a> has the steps, the mailing address, and how to find us on Benevity and other workplace giving portals.</p>
           </details>
           <details>
             <summary>Who do I ask if I have questions?</summary>

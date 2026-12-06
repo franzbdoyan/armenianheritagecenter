@@ -25,7 +25,7 @@ The home page box sends people to the donate page with their choices filled in:
 ```
 donate.html?frequency=monthly&amount=100
 donate.html?frequency=one-time&amount=500
-donate.html?method=check        (or card, paypal, employer)
+donate.html?method=check        (or card, paypal, employer, zelle)
 ```
 
 Checks are for one-time gifts only: "Check by mail" is hidden while Monthly is
@@ -85,11 +85,20 @@ Use the same links in emails, social posts or QR codes.
 - **Menu:** below 1000px wide the section links move behind the menu button
   (`assets/js/site.js`). Add a section link inside `<div class="nav-links">` on
   both `index.html` and `donate.html`.
+- **Donor wall:** the "Building it together" section on the home page reads a
+  Google Sheet that Zapier fills from Stripe, published to the web as CSV. Paste
+  the published CSV link into `DONORS_CSV` at the top of `assets/js/donors.js`;
+  while it's empty, the section stays hidden. Sheet columns: Date, Public name,
+  Type, Show, Display as (`brand/donor-sheet-template.csv`). Every row is shown
+  unless Show says "No"; "Display as" replaces the name. Blank and "Anonymous"
+  names are counted, not listed. Monthly donors are marked in gold. Add PayPal,
+  Zelle and check donors as rows by hand.
 - **Payment details:** the `panel-card`, `panel-paypal`, `panel-check` and
   `panel-employer` blocks in `donate.html`. Zelle is one-time only (like checks, it's
-  hidden while Monthly is chosen, since Zelle can't pull a monthly gift). When
-  it's ready, remove `disabled` from the Zelle option and add a `panel-zelle`
-  block with the recipient.
+  hidden while Monthly is chosen, since Zelle can't pull a monthly gift). Donors
+  send to give@armenianheritagecenter.org, the Fund's Columbia Bank Zelle email
+  (Zelle shows the recipient as "Armenian Community Fund of State of…"); it is in
+  `panel-zelle` in `donate.html`, the Zelle FAQ in `index.html` and the pledge form.
 - **Search and sharing:** each page's `<title>` and `<meta name="description">`
   set what Google shows (keep titles under ~60 characters, descriptions under
   ~155). The `og:` lines set link previews in WhatsApp, Facebook and iMessage.

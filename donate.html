@@ -26,9 +26,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=15">
-  <script src="assets/js/give.js?v=9" defer></script>
-  <script src="assets/js/site.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=19">
+  <script src="assets/js/give.js?v=11" defer></script>
+  <script src="assets/js/site.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -99,7 +99,7 @@
               <label class="method"><input type="radio" name="method" value="paypal"> PayPal</label>
               <label class="method" data-show="one-time"><input type="radio" name="method" value="check"> Check by mail</label>
               <label class="method"><input type="radio" name="method" value="employer"> Employer matching (e.g. Benevity)</label>
-              <label class="method" data-show="one-time"><input type="radio" name="method" value="zelle" disabled> Zelle <span class="soon">Coming soon</span></label>
+              <label class="method" data-show="one-time"><input type="radio" name="method" value="zelle"> Zelle</label>
             </div>
           </fieldset>
 
@@ -161,6 +161,19 @@
               11505 Redmond-Woodinville Rd NE<br>
               Redmond, WA 98052
             </address>
+          </div>
+
+          <div class="panel" id="panel-zelle">
+            <ol>
+              <li>In your bank's app, open <b>Zelle</b>.</li>
+              <li>Send <b data-fill="amount">$100</b> to <b>give@<wbr>armenianheritagecenter.org</b>.</li>
+              <li>Check that the recipient shows as <b>Armenian Community Fund of State of…</b> (Zelle shortens the name).</li>
+              <li>In the memo, add your public name, e.g. <b>Petrosyan Family</b> or <b>Anonymous</b>.</li>
+            </ol>
+            <div class="zelle-number">
+              <span class="zelle-digits">give@<wbr>armenianheritagecenter.org</span>
+              <button type="button" class="btn btn-ghost" data-copy="give@armenianheritagecenter.org" data-copied="Email copied">Copy email</button>
+            </div>
           </div>
 
           <div class="panel" id="panel-employer">
